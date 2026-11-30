@@ -14,6 +14,14 @@ export interface PressItem {
 export const press: PressItem[] = [
   {
     mentionsMe: true,
+    note: "Named among six San Francisco TypeScript engineers for building Ultracite.",
+    outlet: "Vamo",
+    title: "Best TypeScript Engineers in San Francisco (2026)",
+    url: "https://vamotalent.com/blog/best-typescript-engineers-san-francisco",
+    year: 2026,
+  },
+  {
+    mentionsMe: true,
     note: "My article on Remend and self-healing Markdown, featured in issue 28.",
     outlet: "Token by Token",
     title: "Are you tracking tokens the wrong way? - #28 token by token",
