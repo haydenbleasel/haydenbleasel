@@ -21,13 +21,30 @@ const isWithin = ({ href, within }: NavLink) =>
   within ? within(pathname) : pathname.startsWith(`${href}/`);
 ---
 
-<a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" href="#main-content">
+  Skip to content
+</a>
 <header class="site-header">
-  {pathname === "/" ? <h1 class="site-name">Hayden Bleasel</h1> : <a class="site-name" href="/">Hayden Bleasel</a>}
+  {pathname === "/" ? (
+    <h1 class="site-name">Hayden Bleasel</h1>
+  ) : (
+    <a class="site-name" href="/">
+      Hayden Bleasel
+    </a>
+  )}
   <nav aria-label="Main navigation" class="site-nav">
     <span aria-hidden="true" class="site-nav-hover" />
     {links.map((link) => (
-      <a href={link.href} aria-current={pathname === link.href ? "page" : isWithin(link) ? "location" : undefined}>
+      <a
+        href={link.href}
+        aria-current={
+          pathname === link.href
+            ? "page"
+            : isWithin(link)
+              ? "location"
+              : undefined
+        }
+      >
         {link.label}
       </a>
     ))}

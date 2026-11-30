@@ -1,11 +1,11 @@
 ---
-import { appearances } from '@/lib/appearances';
-import type { Appearance } from '@/lib/appearances';
-import UpcomingAppearances from '@/components/upcoming-appearances.astro';
-import { getUpcomingAppearances } from '@/lib/upcoming-appearances';
+import UpcomingAppearances from "@/components/upcoming-appearances.astro";
 import Page from "@/layouts/page.astro";
+import { appearances } from "@/lib/appearances";
+import type { Appearance } from "@/lib/appearances";
 import { getPage } from "@/lib/pages";
 import { identity, person } from "@/lib/person";
+import { getUpcomingAppearances } from "@/lib/upcoming-appearances";
 
 export const prerender = true;
 
@@ -65,35 +65,31 @@ const jsonLd = {
 <Page description={description} jsonLd={jsonLd} title={title}>
   <div class="page-sections">
     <UpcomingAppearances items={upcoming} now={now} />
-    {
-      sections.map((section) => (
-        <section class="page-section">
-          <h2 class="section-label">{section.heading}</h2>
-          <ul class="appearance-list">
-            {section.items.map((item) => (
-              <li class="flex items-baseline justify-between gap-4">
-                {item.url ? (
-                  <a
-                    class="appearance-title text-link"
-                    href={item.url}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    {item.title}
-                  </a>
-                ) : (
-                  <span class="appearance-title">
-                    {item.title}
-                  </span>
-                )}
-                <span class="shrink-0 text-sm text-zinc-500 tabular-nums">
-                  {item.year}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
+    {sections.map((section) => (
+      <section class="page-section">
+        <h2 class="section-label">{section.heading}</h2>
+        <ul class="appearance-list">
+          {section.items.map((item) => (
+            <li class="flex items-baseline justify-between gap-4">
+              {item.url ? (
+                <a
+                  class="appearance-title text-link"
+                  href={item.url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {item.title}
+                </a>
+              ) : (
+                <span class="appearance-title">{item.title}</span>
+              )}
+              <span class="shrink-0 text-sm text-zinc-500 tabular-nums">
+                {item.year}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </Page>

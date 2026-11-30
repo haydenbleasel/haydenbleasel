@@ -36,7 +36,9 @@ const jsonLd = {
           "@type": "BlogPosting",
           author: personRef,
           datePublished: post.data.date.toISOString(),
-          ...(post.data.updated && { dateModified: post.data.updated.toISOString() }),
+          ...(post.data.updated && {
+            dateModified: post.data.updated.toISOString(),
+          }),
           headline: post.data.title,
           url: `${identity}${postPath(post.id)}`,
         },
@@ -88,32 +90,28 @@ const jsonLd = {
         ))}
       </div>
     </section>
-    {
-      sections.map((section) => (
-        <section class="page-section">
-          <h2 class="section-label">{section.heading}</h2>
-          <div class="article-list">
-            {section.items.map((item) => (
-              <a
-                class="article-entry group"
-                href={item.url}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <div class="flex items-baseline justify-between gap-4 max-sm:flex-col max-sm:gap-0">
-                  <h3 class="article-title">
-                    {item.title}
-                  </h3>
-                  <span class="shrink-0 text-sm text-zinc-500 tabular-nums">
-                    {item.publisher}, {item.year}
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-      ))
-    }
+    {sections.map((section) => (
+      <section class="page-section">
+        <h2 class="section-label">{section.heading}</h2>
+        <div class="article-list">
+          {section.items.map((item) => (
+            <a
+              class="article-entry group"
+              href={item.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <div class="flex items-baseline justify-between gap-4 max-sm:flex-col max-sm:gap-0">
+                <h3 class="article-title">{item.title}</h3>
+                <span class="shrink-0 text-sm text-zinc-500 tabular-nums">
+                  {item.publisher}, {item.year}
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </Page>
 

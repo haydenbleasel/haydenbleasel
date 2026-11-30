@@ -12,7 +12,12 @@ interface Props {
 const { description, jsonLd, noindex, title } = Astro.props;
 ---
 
-<Layout description={description} jsonLd={jsonLd} noindex={noindex} title={`${title} | Hayden Bleasel`}>
+<Layout
+  description={description}
+  jsonLd={jsonLd}
+  noindex={noindex}
+  title={`${title} | Hayden Bleasel`}
+>
   <div class="site-shell">
     <SiteNav />
     <main class="page-content" id="main-content">

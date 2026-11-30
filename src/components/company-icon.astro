@@ -74,46 +74,42 @@ const marks: Record<string, CompanyMark> = {
 const mark = marks[id];
 ---
 
-{
-  mark ? (
-    <span
-      aria-label={label}
-      class:list={[
-        "inline-flex shrink-0 items-center justify-center text-black transition-colors duration-300 dark:text-white",
-        mark.sizeClassName ?? "h-4 w-4",
-        className,
-      ]}
-      role="img"
-      title={label}
+{mark ? (
+  <span
+    aria-label={label}
+    class:list={[
+      "inline-flex shrink-0 items-center justify-center text-black transition-colors duration-300 dark:text-white",
+      mark.sizeClassName ?? "h-4 w-4",
+      className,
+    ]}
+    role="img"
+    title={label}
+  >
+    <svg
+      aria-hidden="true"
+      class="h-full w-full"
+      fill="currentColor"
+      viewBox={mark.viewBox}
     >
-      <svg
-        aria-hidden="true"
-        class="h-full w-full"
-        fill="currentColor"
-        viewBox={mark.viewBox}
-      >
-        {
-          mark.paths.map((d) => (
-            <path
-              clip-rule={mark.evenodd ? "evenodd" : undefined}
-              d={d}
-              fill-rule={mark.evenodd ? "evenodd" : undefined}
-            />
-          ))
-        }
-      </svg>
-    </span>
-  ) : (
-    <span
-      aria-label={label}
-      class:list={[
-        "inline-flex h-5 w-5 select-none items-center justify-center rounded-full text-[10px] font-semibold uppercase leading-none ring-1 ring-current/30",
-        className,
-      ]}
-      role="img"
-      title={label}
-    >
-      {label.charAt(0)}
-    </span>
-  )
-}
+      {mark.paths.map((d) => (
+        <path
+          clip-rule={mark.evenodd ? "evenodd" : undefined}
+          d={d}
+          fill-rule={mark.evenodd ? "evenodd" : undefined}
+        />
+      ))}
+    </svg>
+  </span>
+) : (
+  <span
+    aria-label={label}
+    class:list={[
+      "inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] leading-none font-semibold uppercase ring-1 ring-current/30 select-none",
+      className,
+    ]}
+    role="img"
+    title={label}
+  >
+    {label.charAt(0)}
+  </span>
+)}

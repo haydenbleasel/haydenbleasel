@@ -1,7 +1,8 @@
 ---
+import type { GetStaticPaths } from "astro";
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
-import type { GetStaticPaths } from "astro";
+
 import Post from "@/layouts/post.astro";
 import { adjacentPosts, getPosts, postPath } from "@/lib/posts";
 

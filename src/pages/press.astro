@@ -61,32 +61,30 @@ const jsonLd = {
 
 <Page description={description} jsonLd={jsonLd} title={title}>
   <div class="page-sections">
-    {
-      sections.map((section) => (
-        <section class="page-section" id={section.id}>
-          <h2 class="section-label">{section.heading}</h2>
-          <div class="article-list">
-            {section.items.map((item) => (
-              <a
-                class="article-entry group"
-                href={item.url}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <div class="flex items-baseline justify-between gap-4 max-sm:flex-col max-sm:gap-0">
-                  <h3 class="article-title" title={item.title}>
-                    {item.title}
-                  </h3>
-                  <span class="shrink-0 text-sm text-zinc-500 tabular-nums">
-                    {item.outlet}, {item.year}
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-      ))
-    }
+    {sections.map((section) => (
+      <section class="page-section" id={section.id}>
+        <h2 class="section-label">{section.heading}</h2>
+        <div class="article-list">
+          {section.items.map((item) => (
+            <a
+              class="article-entry group"
+              href={item.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <div class="flex items-baseline justify-between gap-4 max-sm:flex-col max-sm:gap-0">
+                <h3 class="article-title" title={item.title}>
+                  {item.title}
+                </h3>
+                <span class="shrink-0 text-sm text-zinc-500 tabular-nums">
+                  {item.outlet}, {item.year}
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </Page>
 

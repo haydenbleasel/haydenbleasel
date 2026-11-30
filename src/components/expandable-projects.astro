@@ -21,7 +21,9 @@ const { projects } = Astro.props;
     data-project-expand
     hidden
     type="button"
-  >Show more</button>
+  >
+    Show more
+  </button>
 </div>
 
 <style>
@@ -57,7 +59,9 @@ const { projects } = Astro.props;
     font-size: 0.875rem;
     line-height: 1.5;
     white-space: nowrap;
-    transition: background-color 140ms ease, transform 140ms var(--motion-ease);
+    transition:
+      background-color 140ms ease,
+      transform 140ms var(--motion-ease);
   }
 
   .projects-show-more:focus-visible {
