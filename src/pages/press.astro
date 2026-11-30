@@ -31,10 +31,11 @@ const jsonLd = {
   description,
   mainEntity: {
     "@type": "ItemList",
-    // Only articles that name me assert Article.about. External videos and
-    // company milestone coverage stay plain links, not video rich results.
+    // Only articles that name me assert Article.about. Award listings and
+    // company milestone coverage stay plain links, as do external videos,
+    // which shouldn't become video rich results.
     itemListElement: orderedPress.map((item, index) =>
-      item.mentionsMe && item.type !== "video"
+      item.mentionsMe && (item.type ?? "article") === "article"
         ? {
             "@type": "ListItem",
             item: {

@@ -6,12 +6,21 @@ export interface PressItem {
   outlet: string;
   title: string;
   // JSON-LD item type; defaults to "article" when omitted.
-  type?: "article" | "video";
+  type?: "article" | "award" | "video";
   url: string;
   year: number;
 }
 
 export const press: PressItem[] = [
+  {
+    mentionsMe: true,
+    note: "Nominated by my peers in the Design category of the Cosign Awards 2026.",
+    outlet: "Cosign",
+    title: "Cosign Awards 2026: Design nominee",
+    type: "award",
+    url: "https://cosign.co/awards/design",
+    year: 2026,
+  },
   {
     mentionsMe: true,
     note: "Named among six San Francisco TypeScript engineers for building Ultracite.",
