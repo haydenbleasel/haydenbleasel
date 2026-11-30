@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
+import { url } from "../src/lib/url";
 import { posts } from "./fixtures/content";
 
 const { GET } = await import("../src/pages/sitemap.xml");
@@ -46,6 +47,19 @@ describe("sitemap", () => {
     for (const route of ["/about", "/writing", "/speaking", "/press"]) {
       expect(body).toContain(`${route}</loc>`);
     }
+  });
+
+  test("associates the displayed portrait with the About page", async () => {
+    const response = await call();
+    const body = await response.text();
+
+    expect(body).toContain(
+      'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'
+    );
+    expect(body).toContain(`    <loc>${url}/about</loc>
+    <image:image>
+      <image:loc>${url}/photo-3x4.jpg</image:loc>
+    </image:image>`);
   });
 
   test("includes every post's permalink", async () => {

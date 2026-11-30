@@ -3,7 +3,7 @@ import CompanyIcon from "@/components/company-icon.astro";
 import ExpandableProjects from "@/components/expandable-projects.astro";
 import Page from "@/layouts/page.astro";
 import { getPage } from "@/lib/pages";
-import { identity, person, primaryPortrait } from "@/lib/person";
+import { aboutPortrait, identity, person } from "@/lib/person";
 import { projects, projectSchema, vercelProjects } from "@/lib/projects";
 import { categories, stack } from "@/lib/stack";
 
@@ -17,6 +17,7 @@ const stackSections = categories
     items: stack.filter((item) => item.category === category),
   }))
   .filter((section) => section.items.length > 0);
+const portraitUrl = new URL(aboutPortrait.path, identity).href;
 const jsonLd = {
   "@context": "https://schema.org",
   "@id": `${identity}/about#webpage`,
@@ -27,7 +28,15 @@ const jsonLd = {
     projectSchema(project)
   ),
   name: "About Hayden Bleasel",
-  primaryImageOfPage: primaryPortrait,
+  primaryImageOfPage: {
+    "@id": `${identity}/about#portrait`,
+    "@type": "ImageObject",
+    caption: aboutPortrait.alt,
+    contentUrl: portraitUrl,
+    height: aboutPortrait.height,
+    url: portraitUrl,
+    width: aboutPortrait.width,
+  },
   url: `${identity}/about`,
 };
 ---
@@ -36,12 +45,12 @@ const jsonLd = {
   <div class="page-sections">
     <div class="home-intro flow-root">
       <img
-        alt="Hayden Bleasel"
+        alt={aboutPortrait.alt}
         class="float-right mb-4 ml-6 w-36 rounded-lg sm:w-44"
-        height="512"
+        height={aboutPortrait.height}
         loading="eager"
-        src="/photo-3x4.jpg"
-        width="384"
+        src={aboutPortrait.path}
+        width={aboutPortrait.width}
       />
       <p>
         My work sits at the intersection of design and engineering. I build

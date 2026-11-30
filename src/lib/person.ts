@@ -6,6 +6,13 @@ export const identity = "https://haydenbleasel.com";
 
 export const personId = `${identity}/#person`;
 
+export const aboutPortrait = {
+  alt: portraitImage.alt,
+  height: 512,
+  path: "/photo-3x4.jpg",
+  width: 384,
+};
+
 export const primaryPortrait = {
   "@id": `${identity}/#portrait`,
   "@type": "ImageObject",
