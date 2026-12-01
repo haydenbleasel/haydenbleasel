@@ -17,9 +17,9 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.7",
-    "@astrojs/markdown-satteri": "0.4.8",
-    "astro": "^7.4.10",
+    "@astrojs/cloudflare": "14.4.9",
+    "@astrojs/markdown-satteri": "0.4.10",
+    "astro": "^7.4.13",
     "image-size": "^2.1.0",
     "satteri": "0.11.7",
     "takumi-js": "^2.19.0"
@@ -38,7 +38,7 @@
     "tailwindcss": "^4",
     "typescript": "^6.0.3",
     "ultracite": "^8.3.2",
-    "wrangler": "4.158.0"
+    "wrangler": "4.169.0"
   },
   "overrides": {
     "vscode-languageserver-protocol": "3.17.5"
