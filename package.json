@@ -22,7 +22,7 @@
     "astro": "^7.4.10",
     "image-size": "^2.1.0",
     "satteri": "0.11.7",
-    "takumi-js": "^2.19.0"
+    "takumi-js": "^2.22.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
