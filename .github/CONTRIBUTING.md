@@ -6,7 +6,7 @@ The root `README.md` is the GitHub profile README for [@haydenbleasel](https://g
 
 ## Prerequisites
 
-- Node.js 22.12+ (Astro's CLI runs on Node)
+- Node.js 22.23.4+, or 24.15+ on Node.js 24 (Astro's CLI runs on Node and exits below 22.23.4; Ultracite asks for 24.15 on the 24 line)
 - Bun 1.4.4+
 
 ```bash
