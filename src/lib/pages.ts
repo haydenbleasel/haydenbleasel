@@ -56,6 +56,12 @@ export const pages: PageMeta[] = [
     slug: "press",
     title: "Press",
   },
+  {
+    description: "Short videos I've posted on Instagram.",
+    path: "/reels",
+    slug: "reels",
+    title: "Reels",
+  },
 ];
 
 export const getPage = (path: string): PageMeta => {

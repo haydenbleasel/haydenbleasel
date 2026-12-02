@@ -15,6 +15,7 @@ const links: NavLink[] = [
   { href: "/writing", label: "Writing", within: isPostPath },
   { href: "/speaking", label: "Speaking" },
   { href: "/press", label: "Press" },
+  { href: "/reels", label: "Reels" },
 ];
 const pathname = pagePath(Astro.url.pathname);
 const isWithin = ({ href, within }: NavLink) =>

@@ -5,6 +5,7 @@ import { mock } from "bun:test";
 import { posts } from "../fixtures/content";
 
 export const environment = {
+  INSTAGRAM_TOKEN: "test-instagram-token",
   RESEND_AUDIENCE_ID: "test-audience-id",
   RESEND_TOKEN: "test-token",
 };

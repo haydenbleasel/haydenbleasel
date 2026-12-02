@@ -44,7 +44,13 @@ describe("sitemap", () => {
     const response = await call();
     const body = await response.text();
 
-    for (const route of ["/about", "/writing", "/speaking", "/press"]) {
+    for (const route of [
+      "/about",
+      "/writing",
+      "/speaking",
+      "/press",
+      "/reels",
+    ]) {
       expect(body).toContain(`${route}</loc>`);
     }
   });

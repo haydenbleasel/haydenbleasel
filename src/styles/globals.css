@@ -838,6 +838,44 @@
   }
 }
 
+/* The pill that shows more of a list: "Show more" under the projects on
+   About, "Load more" under the reels. */
+.more-button {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 9999px;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition:
+    background-color 140ms ease,
+    transform 140ms var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .more-button:hover {
+    background: var(--nav-hover);
+  }
+}
+
+.more-button:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-button {
+    transition: none;
+  }
+
+  .more-button:active {
+    transform: none;
+  }
+}
+
 @media (max-width: 640px) {
   .site-shell {
     padding-top: 3rem;
@@ -887,6 +925,13 @@
 
   .page-content {
     padding-top: 1.5rem;
+  }
+}
+
+/* The five links are wider than the narrowest phones at the usual gap. */
+@media (max-width: 359px) {
+  .site-nav {
+    gap: 0.875rem;
   }
 }
 

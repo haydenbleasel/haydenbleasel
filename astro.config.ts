@@ -30,6 +30,13 @@ export default defineConfig({
 
   env: {
     schema: {
+      // Read while prerendering /reels, never by the Worker. Without it the
+      // page has no reels (see src/lib/reels.ts).
+      INSTAGRAM_TOKEN: envField.string({
+        access: "secret",
+        context: "server",
+        optional: true,
+      }),
       RESEND_AUDIENCE_ID: envField.string({
         access: "secret",
         context: "server",

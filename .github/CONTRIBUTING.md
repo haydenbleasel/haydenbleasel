@@ -42,6 +42,11 @@ The newsletter signup needs Resend credentials. Locally, put them in `.dev.vars`
 | `RESEND_TOKEN` | Resend API key |
 | `RESEND_AUDIENCE_ID` | The Resend audience new subscribers join |
 | `SITE_ORIGIN` | Optional. Overrides the canonical origin, which defaults to `https://haydenbleasel.com` in builds and `http://localhost:3010` in dev |
+| `INSTAGRAM_TOKEN` | Optional. An access token for the Instagram account whose reels `/reels` shows |
+
+`INSTAGRAM_TOKEN` is read while the site builds, so it goes in `.env` or the shell's environment; `.dev.vars` only reaches the Worker. Without it, `/reels` has no reels.
+
+The token comes from a Meta app's dashboard: in the Instagram use case, open "API setup with Unified login" and generate an access token for the account. The account has to be a professional one, hold the app's Instagram Tester role, and belong to the business portfolio that the login shares with the app. Meta shows the token once. It's a system-user token for `graph.facebook.com`; `graph.instagram.com` doesn't accept it.
 
 ## Writing posts
 
@@ -80,6 +85,16 @@ Most of the rest of the site comes from typed data in `src/lib/`:
 
 The work history on the About page is written directly in `src/pages/about.astro`.
 
+## Reels
+
+`/reels` shows the reels from my Instagram account. The build asks the Instagram API for them (`src/lib/reels.ts`) and links each one to the reel on Instagram; the videos themselves stay there. Instagram's image URLs are signed and expire, so the build also saves each reel's cover at `/reels/<id>.jpg` (`src/pages/reels/[id].jpg.ts`). Instagram's covers are around 400 KB each, so the build resizes them with [sharp](https://sharp.pixelplumbing.com) to 420 pixels wide, twice the widest the grid shows them.
+
+Many covers have rounded corners already cut into them on black. The frames on the page are rounded slightly more than that, as a percentage of their width, so the black never shows; a fixed radius would let it through at some sizes.
+
+The page's HTML lists every reel, so they're all there without JavaScript. With it, `src/lib/paged-reels.ts` holds back all but the newest 30 and shows 30 more whenever the end of the grid comes within a screen's height of the window. The "Load more" button under the grid does the same, in case scrolling doesn't; it shares `.more-button` in `src/styles/globals.css` with "Show more" on the About page. To keep a reel off the page altogether, add its ID to `HIDDEN_REELS` in `src/lib/reels.ts`.
+
+The page is prerendered, so a new reel appears the next time the site deploys. When a token is set and Instagram rejects the request, the build fails instead of publishing an empty page.
+
 ## Conventions
 
 - Code style is enforced by [Ultracite](https://github.com/haydenbleasel/ultracite) (Oxlint and Oxfmt) with its `core` and `astro` presets.
@@ -99,7 +114,7 @@ The site deploys to Cloudflare Workers as `haydenbleasel-web` and is served on h
 
 The deploy workflow also runs every hour and deploys when an event in `appearances.ts` started or ended in the past two hours. `/speaking` is prerendered, so this is what drops an ended event, or marks one as happening now, for visitors without JavaScript. The page's script does the same in the browser.
 
-The deploy workflow needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets. The Resend credentials are set on the Worker itself:
+The deploy workflow needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, and `INSTAGRAM_TOKEN` to list reels on `/reels`. Meta's dashboard lists that token as never expiring, but if it's revoked, deploys fail until the secret is replaced. The Resend credentials are set on the Worker itself:
 
 ```bash
 bunx wrangler secret put RESEND_TOKEN

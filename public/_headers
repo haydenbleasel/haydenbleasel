@@ -39,3 +39,8 @@
   Cache-Control: public, max-age=2592000
 /apple-touch-icon.png
   Cache-Control: public, max-age=2592000
+
+# The build saves each reel's cover under the reel's ID (see
+# src/pages/reels/[id].jpg.ts), so these keep their URLs too.
+/reels/*
+  Cache-Control: public, max-age=2592000

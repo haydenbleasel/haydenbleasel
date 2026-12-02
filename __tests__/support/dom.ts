@@ -170,6 +170,64 @@ export const stubResizeObserver = () => {
   };
 };
 
+export interface FakeIntersectionObserver {
+  /** How many times `observe` has been called. */
+  observations: number;
+  observe: (target: Element) => void;
+  onChange: IntersectionObserverCallback;
+  options: IntersectionObserverInit | undefined;
+  targets: Set<Element>;
+  unobserve: (target: Element) => void;
+}
+
+/**
+ * Captures IntersectionObservers. `report` tells each one whether what it's
+ * watching is in range, as the browser would after a scroll; `watching` lists
+ * what they're observing now.
+ */
+export const stubIntersectionObserver = () => {
+  const observers: FakeIntersectionObserver[] = [];
+  globalThis.IntersectionObserver = function IntersectionObserver(
+    onChange: IntersectionObserverCallback,
+    options?: IntersectionObserverInit
+  ) {
+    const targets = new Set<Element>();
+    const observer: FakeIntersectionObserver = {
+      observations: 0,
+      observe: (target) => {
+        targets.add(target);
+        observer.observations += 1;
+      },
+      onChange,
+      options,
+      targets,
+      unobserve: (target) => {
+        targets.delete(target);
+      },
+    };
+    observers.push(observer);
+    return observer;
+  } as unknown as typeof IntersectionObserver;
+
+  return {
+    observers,
+    report: (isIntersecting: boolean) => {
+      for (const observer of observers) {
+        if (observer.targets.size > 0) {
+          observer.onChange(
+            [...observer.targets].map((target) => ({
+              isIntersecting,
+              target,
+            })) as IntersectionObserverEntry[],
+            observer as unknown as IntersectionObserver
+          );
+        }
+      }
+    },
+    watching: () => observers.flatMap((observer) => [...observer.targets]),
+  };
+};
+
 export interface Box {
   height: number;
   left: number;

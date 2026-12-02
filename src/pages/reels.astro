@@ -1,0 +1,137 @@
+---
+import { INSTAGRAM_TOKEN } from "astro:env/server";
+
+import Page from "@/layouts/page.astro";
+import { getPage } from "@/lib/pages";
+import { identity, person } from "@/lib/person";
+import { getReels, reelImagePath, reelLabel } from "@/lib/reels";
+
+export const prerender = true;
+
+// The first two rows are in view when the page opens; the rest load on scroll.
+const EAGER_COVERS = 6;
+
+const { description, title } = getPage("/reels");
+
+// Prerendered, so the grid is as current as the last deploy.
+const reels = await getReels(INSTAGRAM_TOKEN);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@id": `${identity}/reels#webpage`,
+  "@type": "CollectionPage",
+  about: person,
+  description,
+  mainEntity: {
+    "@type": "ItemList",
+    // Plain links, as on /press: the videos are on Instagram, so they
+    // shouldn't become video rich results for this page.
+    itemListElement: reels.map((reel, index) => ({
+      "@type": "ListItem",
+      name: reelLabel(reel),
+      position: index + 1,
+      url: reel.url,
+    })),
+  },
+  name: "Reels by Hayden Bleasel",
+  url: `${identity}/reels`,
+};
+---
+
+<Page description={description} jsonLd={jsonLd} title={title}>
+  {reels.length > 0 ? (
+    <>
+      <ul class="reel-grid" data-reels id="reel-grid">
+        {reels.map((reel, index) => (
+          <li>
+            <a
+              class="reel"
+              href={reel.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {reel.thumbnail ? (
+                <img
+                  alt={reelLabel(reel)}
+                  decoding="async"
+                  loading={index < EAGER_COVERS ? "eager" : "lazy"}
+                  src={reelImagePath(reel.id)}
+                />
+              ) : (
+                <span class="sr-only">{reelLabel(reel)}</span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <output class="sr-only" data-reels-status />
+      <div class="reel-more" data-reels-more hidden>
+        <button aria-controls="reel-grid" class="more-button" type="button">
+          Load more
+        </button>
+      </div>
+    </>
+  ) : (
+    <p class="muted">No reels yet.</p>
+  )}
+</Page>
+
+<style>
+  .reel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  /* The frame holds a reel's 9:16 shape before its cover loads, and for a reel
+     that has no cover. */
+  .reel {
+    /* Many covers arrive with rounded corners already cut into them on black,
+       at about 5.5% of their width. Rounding the frame slightly more keeps
+       that black out of sight at every size. */
+    --reel-radius: 6.5%;
+
+    display: block;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    /* A percentage radius is measured against each side, so the vertical one
+       is scaled by the frame's shape to keep the corner circular. */
+    border-radius: var(--reel-radius) / calc(var(--reel-radius) * 9 / 16);
+    background: var(--nav-hover);
+  }
+
+  .reel:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .reel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 160ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .reel:hover img {
+      opacity: 0.85;
+    }
+  }
+
+  .reel-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 640px) {
+    .reel-grid {
+      gap: 0.5rem;
+    }
+  }
+</style>
+
+<script>
+  import { initPagedReels } from "@/lib/paged-reels";
+
+  initPagedReels();
+</script>
