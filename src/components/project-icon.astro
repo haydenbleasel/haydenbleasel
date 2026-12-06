@@ -8,6 +8,12 @@
  * logo's 2, and its arrow is left whole, so both read at this size.
  * The Ghost mark's shading paths use a translucent currentColor in
  * place of OS1's `var(--border)` token, which this site doesn't define.
+ * Pikku's favicon is in the coat's own colours, so its mark is drawn through
+ * a mask instead: each facet's grey is how much currentColor shows there, and
+ * the eye is cut out. The facets overlap as they do in the favicon, which
+ * translucent fills would show as darker seams. The eye is larger than the
+ * favicon's so it reads at this size, and the nostrils and mouth are left
+ * out: at 14px they crowded the eye.
  */
 interface Props {
   class?: string;
@@ -133,6 +139,38 @@ const { class: className, name } = Astro.props;
       opacity="0.12"
     />
     <path d="M21 16L48 16L48 43L40 43L40 29.66L19 50.66L13.34 45L34.34 24L21 24Z" />
+  </svg>
+)}
+
+{name === "Pikku" && (
+  <svg aria-hidden="true" class={className} viewBox="2.4 4.6 28 22.4">
+    <mask id="pikku-mark">
+      <path d="M15.2 8.6 15.8 5.6 17.6 4.8 19 5.9 19.2 8.6Z" fill="#fff" />
+      <path d="M6.6 10.2 6.8 6.4 9 4.6 11.6 5.4 12.2 9.4Z" fill="#d9d9d9" />
+      <path d="M8.3 9.6 8.5 7 9.5 6.3 10.6 6.9 10.7 9.4Z" fill="#fff" />
+      <path
+        d="M2.4 14.2 5.4 9.6 19 7.6 23 9 23 26.4 8 27 3.2 23.6Z"
+        fill="#c7c7c7"
+      />
+      <path d="M3.2 23.6 8 27 23 26.4 23 22.4 14 22.2 5.6 21.4Z" fill="#fff" />
+      <path
+        d="M22.2 12 30.2 11.2 30.4 21.6 28 25.8 22.6 26.5Z"
+        fill="#a8a8a8"
+      />
+      <path
+        d="M5.4 9.6 19 7.6 27.6 8.4 30.2 11.4 22.2 12.6 7.2 13Z"
+        fill="#808080"
+      />
+      <circle cx="12.4" cy="15.3" r="2.1" />
+    </mask>
+    <rect
+      fill="currentColor"
+      height="22.4"
+      mask="url(#pikku-mark)"
+      width="28"
+      x="2.4"
+      y="4.6"
+    />
   </svg>
 )}
 

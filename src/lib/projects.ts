@@ -34,6 +34,12 @@ export const projects: Project[] = [
     url: "https://sendoff.dev",
   },
   {
+    description: "An autonomous AI capybara living on a small island.",
+    name: "Pikku",
+    status: "Active",
+    url: "https://pikku.world",
+  },
+  {
     description: "A UI library for building web applications.",
     name: "Kibo UI",
     status: "Acquired",
